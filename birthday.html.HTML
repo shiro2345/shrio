@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Chelsea Annisa ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758f,#ffb347,#4cc9f0);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.hidden{
+    display:none;
+}
+
+.card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:700px;
+    box-shadow:0 8px 32px rgba(0,0,0,.2);
+}
+
+button{
+    border:none;
+    padding:15px 25px;
+    margin:10px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    touch-action:manipulation;
+}
+
+.yes{
+    background:#22c55e;
+    color:white;
+}
+
+.no{
+    background:#ff4d6d;
+    color:white;
+}
+
+.gif{
+    width:280px;
+    max-width:90%;
+    border-radius:20px;
+}
+
+.click{
+    margin-top:15px;
+    font-size:24px;
+    cursor:pointer;
+    animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+.message{
+    font-size:20px;
+    line-height:1.8;
+}
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    top:-20px;
+    pointer-events:none;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-20px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <div class="card">
+        <h1>🎉 Selamat Ulang Tahun 🎉</h1>
+        <h2>Chelsea Annisa ❤️</h2>
+
+        <br>
+
+        <p>Dari Goki ❤️</p>
+
+        <br>
+
+        <button class="yes" onclick="openGift()">
+            Mau Dibuka 🎁
+        </button>
+
+        <button class="no" id="noBtn">
+            Gak Mau 🙄
+        </button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+    <div class="card">
+
+        <img
+        class="gif"
+        src="https://media1.tenor.com/m/wQeo-dOgL9QAAAAd/nailong-crying-nailong.gif"
+        alt="Nailong">
+
+        <div class="click" onclick="showMessage()">
+            📩 Klik Untuk Membaca
+        </div>
+
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+    <div class="card">
+
+        <h1>❤️ Untuk Chelsea Annisa ❤️</h1>
+
+        <br>
+
+        <div class="message">
+
+            Selamat ulang tahun ya cantik ❤️
+
+            <br><br>
+
+            Semoga di umur yang baru ini kamu selalu diberi
+            kesehatan, kebahagiaan, dan segala hal baik yang
+            kamu harapkan bisa tercapai.
+
+            <br><br>
+
+            Jaga kesehatan, jangan terlalu sering begadang,
+            dan jangan lupa istirahat yang cukup.
+
+            <br><br>
+
+            Aku tahu harimu berat,
+            tapi aku berharap semuanya akan membaik
+            seiring berjalannya waktu.
+
+            <br><br>
+
+            Semoga harimu menyenangkan dan tahun ini menjadi
+            tahun yang lebih baik untukmu.
+
+            <br><br>
+
+            bocil...
+
+            <br><br>
+
+            — Goki ❤️
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// Confetti
+for(let i=0;i<50;i++){
+
+    const c=document.createElement("div");
+
+    c.className="confetti";
+
+    c.style.left=Math.random()*100+"vw";
+
+    c.style.background=
+    `hsl(${Math.random()*360},100%,60%)`;
+
+    c.style.animationDuration=
+    (Math.random()*4+3)+"s";
+
+    document.body.appendChild(c);
+}
+
+// Tombol kabur
+const noBtn=document.getElementById("noBtn");
+
+function moveButton(){
+
+    const x=Math.random()*(window.innerWidth-150);
+    const y=Math.random()*(window.innerHeight-100);
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseenter",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+// Page 1 -> Page 2
+function openGift(){
+
+    document.getElementById("page1")
+    .classList.add("hidden");
+
+    document.getElementById("page2")
+    .classList.remove("hidden");
+}
+
+// Page 2 -> Page 3
+function showMessage(){
+
+    document.getElementById("page2")
+    .classList.add("hidden");
+
+    document.getElementById("page3")
+    .classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
